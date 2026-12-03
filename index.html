@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Workout Rumah 6 Bulan</title>
+<style>
+:root{--bg:#0d1b33;--card:#15294a;--line:#27406b;--tx:#eef3fb;--mut:#9db0cf;--ac:#f6c915;--ok:#3ddc97;--ink:#10203b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Barlow,system-ui,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;letter-spacing:.01em}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 12px}
+header h1{font-size:44px;line-height:1;font-weight:800}
+header h1 b{color:var(--ac)}
+header p{margin:6px 0 0;color:var(--mut)}
+nav{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:600 15px Barlow,sans-serif;padding:10px;border-radius:9px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ac);color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+section{display:none;padding-top:16px}section.on{display:block}
+.today{background:var(--ac);color:var(--ink);border-radius:16px;padding:18px}
+.today h2{font-size:34px;font-weight:800;line-height:1.05}
+.today p{margin:4px 0 12px;font-weight:500}
+.bar{height:10px;background:rgba(16,32,59,.25);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.seg{display:flex;gap:8px;margin:14px 0}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--tx);font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:rgba(246,201,21,.1)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ex.fin{border-color:var(--ok)}
+.ex h3{font-size:24px;font-weight:700}
+.ex .meta{color:var(--mut);font-size:14px}
+.sets{display:flex;gap:10px;margin:12px 0 8px;align-items:center;flex-wrap:wrap}
+.sets button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--mut);font:700 20px "Barlow Condensed",sans-serif;cursor:pointer}
+.sets button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--ink)}
+.sets label{margin-left:auto;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+input{background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px;font:600 16px Barlow,sans-serif;width:72px}
+details summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14px}
+details p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.rest{padding:24px;text-align:center;color:var(--mut);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+.tip{font-size:14px;color:var(--mut);margin-top:16px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.week div{text-align:center;padding:8px 0;border-radius:8px;background:var(--card);font-size:13px;color:var(--mut)}
+.week div b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--tx)}
+.week .now{outline:2px solid var(--ac)}
+.meal{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;width:100%;color:var(--tx);font:500 16px Barlow,sans-serif;text-align:left;cursor:pointer}
+.meal span:first-child{font:700 20px "Barlow Condensed",sans-serif;color:var(--ac);min-width:52px}
+.meal[aria-pressed=true]{border-color:var(--ok)}
+.meal[aria-pressed=true] span:nth-child(2){text-decoration:line-through;color:var(--mut)}
+.meal em{margin-left:auto;font-style:normal;font-size:22px}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.macros div{background:var(--card);border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;color:var(--mut)}
+.macros b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px}.row input{flex:1;width:auto}
+.add{background:var(--ac);color:var(--ink);border:0;border-radius:8px;padding:0 18px;font:700 15px Barlow,sans-serif;cursor:pointer}
+svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:16px}
+#timer{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);border-top:2px solid var(--ac);display:none;z-index:9}
+#timer.on{display:block}
+#timer div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#tm{font:800 40px "Barlow Condensed",sans-serif;color:var(--ac);min-width:90px}
+#timer span{flex:1;color:var(--mut);font-size:14px}
+#timer button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Workout Rumah <b>6 Bulan</b></h1><p>48 kg → 54–56 kg. Tiap hari cukup buka halaman ini dan centang.</p></header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="w">Latihan</button>
+<button role="tab" aria-selected="false" data-t="m">Makan</button>
+<button role="tab" aria-selected="false" data-t="p">Progres</button>
+</nav>
+
+<section id="w" class="on"></section>
+<section id="m"></section>
+<section id="p"></section>
+</main>
+
+<div id="timer"><div><b id="tm">90</b><span>Istirahat antarset. Siap lanjut kalau sudah nol.</span><button id="t30">+30 dtk</button><button id="tx">Lewati</button></div></div>
+
+<script>
+const EX={
+A:[["Dumbbell Floor Press",3,"10–12 repetisi","Dada dan triceps","Berbaring di lantai, lutut ditekuk. Dorong dumbbell ke atas, turunkan perlahan sampai lengan atas menyentuh lantai."],
+["Shoulder Press",3,"10–12 repetisi","Bahu dan triceps","Dumbbell di samping bahu. Dorong ke atas tanpa melengkungkan pinggang berlebihan, turunkan terkontrol."],
+["Goblet Squat",3,"12–15 repetisi","Paha dan bokong","Pegang satu dumbbell di depan dada. Tekuk pinggul dan lutut, tumit tetap menapak, lalu berdiri."],
+["Bicep Curl",3,"10–12 repetisi","Lengan depan","Siku dekat badan. Angkat dumbbell tanpa mengayun, turunkan perlahan."],
+["Push-up",3,"8–12 repetisi","Dada, bahu, triceps","Tangan di alat push-up, badan lurus kepala sampai tumit. Kalau berat, lakukan dari lutut."]],
+B:[["Bent-over Row",3,"10–12 repetisi","Punggung","Condong dengan punggung netral, lutut sedikit ditekuk. Tarik dumbbell ke pinggang, turunkan perlahan."],
+["Romanian Deadlift",3,"10–12 repetisi","Paha belakang dan bokong","Dumbbell di depan paha. Dorong pinggul ke belakang, punggung netral, turunkan dekat kaki, lalu berdiri."],
+["Lateral Raise",3,"12–15 repetisi","Bahu samping","Pakai beban ringan. Angkat lengan ke samping setinggi bahu, siku sedikit menekuk."],
+["Hammer Curl",3,"10–12 repetisi","Lengan dan lengan bawah","Telapak saling berhadapan. Angkat dengan siku dekat badan, turunkan perlahan."],
+["Overhead Triceps Extension",3,"10–12 repetisi","Belakang lengan","Satu dumbbell dipegang dua tangan di atas kepala. Tekuk siku ke belakang kepala, luruskan lagi."],
+["Plank",3,"20–40 detik","Otot inti","Topang dengan siku dan ujung kaki. Badan lurus, perut kencang, pinggang jangan turun."]]};
+const DAYS=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+const PLAN=[null,"A",null,"B",null,"A","L"];
+const MEALS=[["07.00","Nasi, 2 telur, sayur"],["10.00","Roti dan susu"],["12.30","Nasi, ayam atau ikan, tempe, sayur"],["15.30","Pisang dan susu"],["19.30","Nasi, ikan atau ayam, tahu atau tempe, sayur"],["21.30","Susu atau roti kalau masih perlu"]];
+const TARGET=[["1","48–49 kg","Adaptasi"],["2","49–50 kg","Konsistensi"],["3","50–51 kg","Teknik dan kekuatan"],["4","51–52 kg","Progres latihan"],["5","52–54 kg","Evaluasi asupan"],["6","54–56 kg","Evaluasi hasil"]];
+
+let S={done:{},meals:{},kg:{},weights:[],pick:null};
+try{const r=localStorage.getItem("wk1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("wk1",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const today=new Date().toLocaleDateString("sv");
+const dow=new Date().getDay();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let plan=S.pickDate===today&&S.pick?S.pick:PLAN[dow];
+
+function renderW(){
+ const el=$("#w");
+ let head;
+ if(plan==="A"||plan==="B"){
+  const list=EX[plan];
+  const total=list.reduce((a,e)=>a+e[1],0);
+  const n=Object.keys(S.done).filter(k=>k.startsWith(today+"|"+plan)).length;
+  const pct=Math.round(n/total*100);
+  head=`<div class="today"><h2>Workout ${plan} hari ini</h2><p>${n} dari ${total} set selesai${pct===100?". Mantap, selesai!":""}</p><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+ }else{
+  head=`<div class="today"><h2>${plan==="L"?"Aktivitas ringan":"Hari istirahat"}</h2><p>${plan==="L"?"Jalan santai atau peregangan.":"Otot tumbuh saat istirahat. Makan cukup dan tidur 7–9 jam."}</p></div>`;
+ }
+ const seg=`<div class="seg" role="group" aria-label="Pilih workout"><button data-p="A" aria-pressed="${plan==="A"}">Workout A</button><button data-p="B" aria-pressed="${plan==="B"}">Workout B</button></div>`;
+ let body="";
+ if(plan==="A"||plan==="B"){
+  body=EX[plan].map((e,i)=>{
+   const id=plan+i;
+   const c=[...Array(e[1])].map((_,s)=>S.done[today+"|"+id+"|"+s]?1:0);
+   const fin=c.every(Boolean);
+   return `<div class="ex ${fin?"fin":""}"><h3>${i+1}. ${e[0]}</h3><div class="meta">${e[1]} set × ${e[2]}. ${e[3]}</div>
+   <div class="sets">${c.map((v,s)=>`<button data-s="${id}|${s}" aria-pressed="${!!v}" aria-label="Set ${s+1}">${s+1}</button>`).join("")}
+   ${e[2].includes("detik")?"":`<label>Beban <input type="number" inputmode="decimal" min="0" step="0.5" data-k="${id}" value="${S.kg[id]||""}" placeholder="kg"> kg</label>`}</div>
+   <details><summary>Cara melakukan</summary><p>${e[4]}</p></details></div>`}).join("")
+   +`<p class="tip">Tips: pemanasan 5–10 menit dulu. Sisakan 1–3 repetisi sebelum gagal. Kalau semua set sudah di batas atas repetisi dengan teknik rapi, tambah repetisi atau beban. Berhenti kalau ada nyeri tajam atau pusing.</p>`;
+ }
+ const wk=`<h3 style="margin-top:20px">Minggu ini</h3><div class="week">${[1,2,3,4,5,6,0].map(d=>`<div class="${d===dow?"now":""}">${DAYS[d]}<b>${PLAN[d]||"–"}</b></div>`).join("")}</div><p class="tip">A = dada, bahu, kaki, lengan. B = punggung, kaki, bahu, lengan, core. Minggu depan polanya B–A–B, lalu gantian tiap minggu.</p>`;
+ el.innerHTML=head+seg+body+wk;
+}
+
+function renderM(){
+ const d=S.meals[today]||{};
+ const n=Object.values(d).filter(Boolean).length;
+ $("#m").innerHTML=`<div class="macros"><div><b>±2.200</b>kkal</div><div><b>85–100 g</b>protein</div><div><b>280–310 g</b>karbo</div><div><b>65–75 g</b>lemak</div></div>
+ <p style="margin:0 0 10px;color:var(--mut)">${n} dari ${MEALS.length} waktu makan hari ini</p>
+ ${MEALS.map((m,i)=>`<button class="meal" data-m="${i}" aria-pressed="${!!d[i]}"><span>${m[0]}</span><span>${m[1]}</span><em>${d[i]?"✓":""}</em></button>`).join("")}
+ <p class="tip">Kalau rata-rata berat belum naik selama 2 minggu, tambah sekitar 150–200 kkal per hari. Minum minimal 2 liter air.</p>`;
+}
+
+function chart(){
+ const w=S.weights.slice(-30);
+ if(w.length<2)return `<p class="tip">Grafik muncul setelah ada 2 catatan berat.</p>`;
+ const W=600,H=220,p=34,lo=46,hi=58;
+ const x=i=>p+i*(W-2*p)/(w.length-1),y=v=>H-p-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(H-2*p);
+ const pts=w.map((o,i)=>x(i)+","+y(o.kg)).join(" ");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik berat badan"><rect x="${p}" y="${y(56)}" width="${W-2*p}" height="${y(54)-y(56)}" fill="#3ddc97" opacity=".18"/><text x="${W-p}" y="${y(56)-5}" text-anchor="end" font-size="12" fill="#3ddc97">target 54–56 kg</text>
+ ${[48,52,56].map(v=>`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="#27406b"/><text x="4" y="${y(v)+4}" font-size="12" fill="#9db0cf">${v}</text>`).join("")}
+ <polyline points="${pts}" fill="none" stroke="#f6c915" stroke-width="3" stroke-linejoin="round"/>${w.map((o,i)=>`<circle cx="${x(i)}" cy="${y(o.kg)}" r="4" fill="#f6c915"/>`).join("")}</svg>`;
+}
+function renderP(){
+ const w=S.weights,last=w[w.length-1],first=w[0];
+ const delta=last&&first?(last.kg-first.kg):0;
+ const bmi=last?(last.kg/1.65/1.65).toFixed(1):"–";
+ $("#p").innerHTML=`<div class="card"><div class="row"><input id="kgin" type="number" inputmode="decimal" step="0.1" placeholder="Berat hari ini (kg)" aria-label="Berat hari ini"><button class="add" id="addw">Simpan</button></div>
+ <p class="tip" style="margin-bottom:0">Timbang pagi setelah ke kamar mandi, 3 kali seminggu.${last?` Terakhir ${last.kg} kg (${delta>=0?"+":""}${delta.toFixed(1)} kg dari awal). BMI ${bmi}.`:""}</p></div>
+ <div class="card">${chart()}</div>
+ <div class="card"><h3 style="margin-bottom:6px">Target tiap bulan</h3><table><tr><th>Bulan</th><th>Berat</th><th>Fokus</th></tr>${TARGET.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</table></div>
+ ${w.length?`<div class="card"><h3 style="margin-bottom:6px">Riwayat</h3><table>${w.slice().reverse().slice(0,12).map(o=>`<tr><td>${o.d}</td><td>${o.kg} kg</td><td style="text-align:right"><button class="del" data-d="${o.d}" aria-label="Hapus catatan ${o.d}">✕</button></td></tr>`).join("")}</table></div>`:""}
+ <p class="tip">Target berat adalah sasaran kasar. Kalau berat terus turun tanpa sebab atau nafsu makan sangat rendah, konsultasi ke tenaga kesehatan.</p>`;
+}
+
+/* timer */
+let tmr=null,left=0;
+function rest(s){left=s;$("#timer").classList.add("on");tick();clearInterval(tmr);tmr=setInterval(()=>{left--;tick();if(left<=0){clearInterval(tmr);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}setTimeout(()=>$("#timer").classList.remove("on"),2500)}},1000)}
+function tick(){$("#tm").textContent=Math.max(0,left)}
+$("#t30").onclick=()=>{left+=30;tick()};
+$("#tx").onclick=()=>{clearInterval(tmr);$("#timer").classList.remove("on")};
+
+/* events */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.t){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b===t));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t.dataset.t));if(t.dataset.t==="m")renderM();if(t.dataset.t==="p")renderP();return}
+ if(t.dataset.p){plan=t.dataset.p;S.pick=plan;S.pickDate=today;save();renderW();return}
+ if(t.dataset.s){const k=today+"|"+t.dataset.s;if(S.done[k]){delete S.done[k]}else{S.done[k]=1;rest(90)}save();renderW();return}
+ if(t.dataset.m!==undefined){const d=S.meals[today]=S.meals[today]||{};d[t.dataset.m]=!d[t.dataset.m];save();renderM();return}
+ if(t.id==="addw"){const v=parseFloat($("#kgin").value);if(!(v>20&&v<200))return;S.weights=S.weights.filter(o=>o.d!==today);S.weights.push({d:today,kg:v});S.weights.sort((a,b)=>a.d<b.d?-1:1);save();renderP();return}
+ if(t.dataset.d){S.weights=S.weights.filter(o=>o.d!==t.dataset.d);save();renderP()}
+});
+document.addEventListener("change",e=>{if(e.target.dataset.k){S.kg[e.target.dataset.k]=e.target.value;save()}});
+renderW();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
